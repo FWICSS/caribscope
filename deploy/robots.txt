@@ -1,6 +1,6 @@
 # CaribScope — https://caribscope.fwicss.fr
-# Servi par le reverse proxy (Coolify/Traefik) ou Cloudflare, pas par Streamlit :
-# Streamlit renvoie le shell HTML de l'application sur toutes les routes.
+# Servi par l'application elle-même (src/web/securite.py, branché dans serveur.py) :
+# sans cette route, Streamlit renverrait sa coquille HTML sur /robots.txt.
 
 User-agent: *
 Allow: /
