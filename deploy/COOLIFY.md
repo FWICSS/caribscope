@@ -95,6 +95,12 @@ Trois sorties possibles, par ordre de préférence :
 
 ## 4. Headers de sécurité (20 min)
 
+> **Réglé dans le code le 2026-12-28** : depuis Streamlit 1.64, `st.App` accepte un
+> middleware ; `serveur.py` pose les six en-têtes ci-dessous sur toute réponse
+> (`src/web/securite.py`). Rien à faire dans Coolify ni chez Cloudflare : il
+> suffit de déployer. Ne pas ajouter en plus les labels Traefik de l'option B, ce
+> qui doublerait les en-têtes. Les options ci-dessous restent pour mémoire.
+
 Toujours tous absents en production, signalés dès l'audit de juin. Ce sont des
 en-têtes statiques, aucun impact applicatif.
 
@@ -145,11 +151,16 @@ curl -sSI https://caribscope.fwicss.fr/ | grep -iE "strict-transport|x-content-t
 
 ## 5. robots.txt et sitemap.xml (20 min)
 
-Aujourd'hui les deux URLs renvoient le shell HTML de Streamlit en HTTP 200.
+> **Réglé dans le code le 2026-12-28** : `serveur.py` sert `deploy/robots.txt` en
+> `text/plain` et `deploy/sitemap.xml` en `application/xml`, avant la coquille
+> Streamlit. Rien à faire dans Coolify : déployer, puis lancer la vérification
+> ci-dessous. Le Worker Cloudflare et le service nginx ne sont plus utiles.
+
+Avant ce correctif, les deux URLs renvoyaient le shell HTML de Streamlit en HTTP 200.
 Lighthouse le signale : « robots.txt is not valid ».
 
-Streamlit ne sait pas servir de fichier statique à la racine, donc cela se règle
-devant. Les deux fichiers sont prêts dans ce dossier : `deploy/robots.txt` et
+Streamlit avant 1.64 ne savait pas servir de fichier statique à la racine, d'où les
+deux voies devant l'application, gardées pour mémoire. Les deux fichiers sont prêts dans ce dossier : `deploy/robots.txt` et
 `deploy/sitemap.xml`.
 
 **Avec Cloudflare** (le plus simple) : Workers & Pages → créer un Worker
