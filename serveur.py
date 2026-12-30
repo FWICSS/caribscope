@@ -7,10 +7,10 @@ rester écrit ici, littéralement. L'application elle-même reste `app.py` et
 from starlette.middleware import Middleware
 
 import streamlit as st
-from src.web.securite import SecurityHeadersMiddleware, root_file_routes
+from src.web.securite import AncienDomaineMiddleware, SecurityHeadersMiddleware, root_file_routes
 
 app = st.App(
     "app.py",
     routes=root_file_routes(),
-    middleware=[Middleware(SecurityHeadersMiddleware)],
+    middleware=[Middleware(AncienDomaineMiddleware), Middleware(SecurityHeadersMiddleware)],
 )

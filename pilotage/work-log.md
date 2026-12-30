@@ -1,7 +1,13 @@
 # Work-log - CaribScope
 
-> Rôle : chronologie des interventions, la plus récente en tête. Mis à jour : 2026-11-14. Prochain identifiant libre : sans objet.
+> Rôle : chronologie des interventions, la plus récente en tête. Mis à jour : 2026-12-29. Prochain identifiant libre : sans objet.
 > Voir aussi : roadmap.md · todo.md · done.md · work-log.md · pending-decision.md · decisions.md · bugs.md · quality-checklist.md
+
+## 2026-12-29 · Domaine `caribscope.tafrap.fr`, ancien domaine en 301 (v0.1.1)
+- Agent : Claude Code · Branche : `feat/domaine-tafrap` (worktree `../Caribscope-worktrees/domaine-tafrap`) · DEC-005 tranchée.
+- Travaux : `AncienDomaineMiddleware` (`src/web/securite.py`, branché dans `serveur.py`) redirige en 301 `caribscope.fwicss.fr` et `www.` vers `https://caribscope.tafrap.fr`, chemin et paramètres compris ; WebSockets, accès local et nouveau domaine inchangés. Valeurs par défaut de `CARIBSCOPE_BASE_URL` (`head.py`, `share.py`, `patch_index_html.py`), lien du crédit (`utm_source=caribscope.tafrap.fr`), `robots.txt`, `sitemap.xml`, README et `deploy/COOLIFY.md` passés au nouveau domaine.
+- Tests : pytest 115/115 (4 nouveaux sur la redirection, écrits avant le code).
+- Reste à Dim : dans Coolify, ajouter `https://caribscope.tafrap.fr` aux domaines de l'application en gardant l'ancien, passer `CARIBSCOPE_BASE_URL` au nouveau domaine, redéployer (la fusion #24 n'avait pas déclenché de déploiement) ; Search Console sur le nouveau domaine ; relire l'éditeur des Mentions légales (Dimitri Aigle à titre personnel) maintenant que le site est sous tafrap.fr.
 
 ## 2026-11-14 · Crédit TAFRAP Studio et page Mentions légales réparée (v0.1.0)
 - Agent : Claude Code · Branche : `feat/credit-tafrap` (worktree `../Caribscope-worktrees/credit-tafrap`) · Commits : `42d278f` (fix), `2a03ea8` (feat) · Tag local `v0.1.0`, non poussé.

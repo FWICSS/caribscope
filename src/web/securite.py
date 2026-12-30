@@ -20,7 +20,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from starlette.requests import Request
-from starlette.responses import Response
+from starlette.responses import RedirectResponse, Response
 from starlette.routing import Route
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -63,6 +63,36 @@ class SecurityHeadersMiddleware:
             await send(message)
 
         await self.app(scope, receive, send_with_headers)
+
+
+# Domaine public depuis le 2026-12-29 (décision de Dim) : le site quitte
+# fwicss.fr, dont le domaine parent répond 503, pour la marque TAFRAP.
+DOMAINE_PUBLIC = "caribscope.tafrap.fr"
+ANCIENS_DOMAINES = frozenset({"caribscope.fwicss.fr", "www.caribscope.fwicss.fr"})
+
+
+class AncienDomaineMiddleware:
+    """Redirige en 301 toute requête HTTP arrivée sur un ancien domaine vers `DOMAINE_PUBLIC`.
+
+    Pourquoi : garder le référencement et les liens partagés de
+    caribscope.fwicss.fr après le passage sous tafrap.fr. Chemin et paramètres
+    sont conservés. L'hôte est lu sans port ni casse ; tout autre hôte (nouveau
+    domaine, accès local, healthcheck) passe sans changement, tout comme les
+    WebSockets, ouverts seulement après le chargement de la page sur le bon domaine.
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "http":
+            host = dict(scope.get("headers") or []).get(b"host", b"").decode("latin-1")
+            if host.split(":", 1)[0].lower() in ANCIENS_DOMAINES:
+                query = scope.get("query_string", b"").decode("latin-1")
+                cible = f"https://{DOMAINE_PUBLIC}{scope.get('path', '/')}" + (f"?{query}" if query else "")
+                await RedirectResponse(cible, status_code=301)(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
 
 
 def _static_file(name: str, media_type: str) -> Route:

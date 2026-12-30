@@ -20,7 +20,7 @@ aucune mesure d'audience.
 | `CARIBSCOPE_ENV` | `production` | Active le refus d'accès au tableau de bord interne quand le PIN manque |
 | `CARIBSCOPE_KPI_PIN` | une chaîne longue et aléatoire | Protège l'export des emails. **Obligatoire** dès que `CARIBSCOPE_ENV=production` |
 | `GA4_MEASUREMENT_ID` | `G-XXXXXXXXXX` | Identifiant Google Analytics 4. Laisser vide désactive proprement toute mesure |
-| `CARIBSCOPE_BASE_URL` | `https://caribscope.fwicss.fr` | URL canonique et liens de partage |
+| `CARIBSCOPE_BASE_URL` | `https://caribscope.tafrap.fr` | URL canonique et liens de partage |
 
 Générer le PIN :
 
@@ -33,7 +33,7 @@ que le PIN est absent, la page affiche « Page indisponible » au lieu de s'ouvr
 en grand comme aujourd'hui.
 
 **Créer le flux GA4 avant** : Google Analytics → Admin → Flux de données → Web →
-`caribscope.fwicss.fr`. L'identifiant `G-…` est affiché à la création.
+`caribscope.tafrap.fr`. L'identifiant `G-…` est affiché à la création.
 
 ---
 
@@ -106,7 +106,7 @@ en-têtes statiques, aucun impact applicatif.
 
 ### Option A, recommandée : Cloudflare devant (règle aussi les points 5 et 6)
 
-Passer le DNS de `caribscope.fwicss.fr` en proxy Cloudflare (nuage orange), puis
+Passer le DNS de `caribscope.tafrap.fr` en proxy Cloudflare (nuage orange), puis
 Rules → Transform Rules → Modify Response Header, avec ces six entrées :
 
 ```
@@ -144,7 +144,7 @@ périmètre est maîtrisé.
 Vérification :
 
 ```bash
-curl -sSI https://caribscope.fwicss.fr/ | grep -iE "strict-transport|x-content-type|x-frame|referrer|permissions"
+curl -sSI https://caribscope.tafrap.fr/ | grep -iE "strict-transport|x-content-type|x-frame|referrer|permissions"
 ```
 
 ---
@@ -164,8 +164,8 @@ deux voies devant l'application, gardées pour mémoire. Les deux fichiers sont 
 `deploy/sitemap.xml`.
 
 **Avec Cloudflare** (le plus simple) : Workers & Pages → créer un Worker
-rattaché aux routes `caribscope.fwicss.fr/robots.txt` et
-`caribscope.fwicss.fr/sitemap.xml`, qui renvoie le contenu de ces fichiers avec
+rattaché aux routes `caribscope.tafrap.fr/robots.txt` et
+`caribscope.tafrap.fr/sitemap.xml`, qui renvoie le contenu de ces fichiers avec
 le bon `Content-Type` (`text/plain` et `application/xml`).
 
 **Sans Cloudflare** : ajouter à côté de l'application un petit service nginx
@@ -175,8 +175,8 @@ service tient en une image `nginx:alpine` et deux fichiers montés.
 Vérification, une fois en place :
 
 ```bash
-curl -sS https://caribscope.fwicss.fr/robots.txt   | head -3
-curl -sSI https://caribscope.fwicss.fr/sitemap.xml | grep -i content-type
+curl -sS https://caribscope.tafrap.fr/robots.txt   | head -3
+curl -sSI https://caribscope.tafrap.fr/sitemap.xml | grep -i content-type
 ```
 
 ---
@@ -188,12 +188,12 @@ Trois corrections indépendantes :
 - **`http://` répond en 302**, une redirection temporaire. Google ne transmet
   pas pleinement l'autorité sur une 302 : la passer en **301**. Cloudflare :
   Rules → Redirect Rules, ou SSL/TLS → Edge Certificates → Always Use HTTPS.
-- **`www.caribscope.fwicss.fr` ne résout pas du tout.** Ajouter un CNAME `www`
-  vers `caribscope.fwicss.fr` et le rediriger en 301 vers la version sans `www`.
-- **`https://fwicss.fr/` renvoie 503.** Le domaine parent est en panne, ce qui
-  donne un sous-domaine orphelin sur un domaine mort. Soit y remettre une page,
-  soit décider de basculer CaribScope sur un domaine dédié. À arbitrer avant de
-  démarcher les journalistes de la roadmap.
+- **Domaine : tranché le 2026-12-29.** `https://fwicss.fr/` répondait 503 (sous-domaine
+  orphelin sur un domaine mort) : CaribScope passe sur `caribscope.tafrap.fr`
+  (enregistrement A vers 191.45.19.228 chez Hostinger). L'ancien domaine
+  `caribscope.fwicss.fr` (et `www.`) reste déclaré dans Coolify : l'application
+  le redirige en 301 vers le nouveau, chemin et paramètres compris
+  (`AncienDomaineMiddleware`, `src/web/securite.py`). Le garder au moins un an.
 
 ---
 
@@ -202,11 +202,11 @@ Trois corrections indépendantes :
 Sans elle, l'état d'indexation reste une hypothèse.
 
 1. [search.google.com/search-console](https://search.google.com/search-console) →
-   ajouter une propriété **Préfixe d'URL** `https://caribscope.fwicss.fr/`.
+   ajouter une propriété **Préfixe d'URL** `https://caribscope.tafrap.fr/`.
 2. Valider par balise HTML impossible ici (Streamlit ne contrôle pas le `<head>`
    servi) : utiliser la **vérification par enregistrement DNS TXT** sur
-   `fwicss.fr`, ou le fichier HTML servi par le même mécanisme qu'au point 5.
-3. Soumettre `https://caribscope.fwicss.fr/sitemap.xml`.
+   `tafrap.fr`, ou le fichier HTML servi par le même mécanisme qu'au point 5.
+3. Soumettre `https://caribscope.tafrap.fr/sitemap.xml`.
 4. Répéter sur [Bing Webmaster Tools](https://www.bing.com/webmasters), qui
    alimente aussi les réponses de ChatGPT Search.
 
@@ -238,19 +238,19 @@ Après application des points 1 à 6 :
 
 ```bash
 # En-têtes de sécurité présents
-curl -sSI https://caribscope.fwicss.fr/ | grep -icE "strict-transport|x-content-type|x-frame|referrer|permissions"
+curl -sSI https://caribscope.tafrap.fr/ | grep -icE "strict-transport|x-content-type|x-frame|referrer|permissions"
 # doit renvoyer 5
 
 # robots.txt réellement servi
-curl -sS -o /dev/null -w "%{http_code} %{content_type}\n" https://caribscope.fwicss.fr/robots.txt
+curl -sS -o /dev/null -w "%{http_code} %{content_type}\n" https://caribscope.tafrap.fr/robots.txt
 # doit renvoyer : 200 text/plain
 
 # Redirection permanente
-curl -sS -o /dev/null -w "%{http_code}\n" http://caribscope.fwicss.fr/
+curl -sS -o /dev/null -w "%{http_code}\n" http://caribscope.tafrap.fr/
 # doit renvoyer : 301
 
 # Tableau de bord interne fermé
-curl -sS https://caribscope.fwicss.fr/KPIs_Internes | grep -c "Streamlit"
+curl -sS https://caribscope.tafrap.fr/KPIs_Internes | grep -c "Streamlit"
 # le contenu réel n'est visible qu'après saisie du code, à vérifier dans un navigateur
 ```
 

@@ -1,6 +1,6 @@
 # Décisions à arbitrer - CaribScope
 
-> Rôle : arbitrages ouverts, l'agent recommande, Dimitri tranche. Mis à jour : 2026-10-18. Prochain identifiant libre : DEC-007.
+> Rôle : arbitrages ouverts, l'agent recommande, Dimitri tranche. Mis à jour : 2026-12-29. Prochain identifiant libre : DEC-007.
 > Voir aussi : roadmap.md · todo.md · done.md · work-log.md · pending-decision.md · decisions.md · bugs.md · quality-checklist.md
 
 Légende : `[vérifié]` constaté dans le code, git ou une sortie de commande ; `[à confirmer]` repris d'un document sans preuve ; `[hypothèse]` déduction de l'agent ; `[reco]` recommandation de l'agent.
@@ -52,16 +52,6 @@ Légende : `[vérifié]` constaté dans le code, git ou une sortie de commande ;
 - Sans décision : site toujours non indexable.
 - Arbitre : Dimitri Aigle
 - Liens : TASK-010, TASK-013
-
-## DEC-005 · Domaine et nom : réparer `fwicss.fr` ou prendre un domaine dédié ? · Statut : `À arbitrer`
-- Contexte : `fwicss.fr` en 503, nom "CaribScope" déjà porté par un magazine de la Caribbean Broadcasting Union (audit section 1.5) [à confirmer].
-- Pourquoi décider : crédibilité auprès des médias ciblés, redirections et Search Console en dépendent.
-- Options : A. réparer `fwicss.fr` ; B. domaine dédié ; C. renommer le produit.
-- [reco] pas de recommandation tant que whois AFNIC et INPI (classes 9, 41, 42) ne sont pas consultés : un agent ne peut pas vérifier une disponibilité.
-- Impacts : marque, SEO
-- Sans décision : TASK-008 et TASK-009 restent sur un domaine fragile.
-- Arbitre : Dimitri Aigle
-- Liens : TASK-008, TASK-009
 
 ## DEC-006 · Confirmer le remplacement de Plausible par GA4 · Statut : `En analyse`
 - Contexte : `TODO.md` marque Plausible "OBSOLÈTE au 2026-09-02, remplacé par Google Analytics 4" ; le code commité utilise encore Plausible, le diff local passe en GA4 avec Consent Mode v2.

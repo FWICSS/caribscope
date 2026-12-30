@@ -1,6 +1,6 @@
 # 🌀 CaribScope
 
-[![Live Demo](https://img.shields.io/badge/Live-caribscope.fwicss.fr-blue?logo=streamlit)](https://caribscope.fwicss.fr)
+[![Live Demo](https://img.shields.io/badge/Live-caribscope.tafrap.fr-blue?logo=streamlit)](https://caribscope.tafrap.fr)
 [![GitHub Stars](https://img.shields.io/github/stars/FWICSS/caribscope?style=social)](https://github.com/FWICSS/caribscope/stargazers)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -43,7 +43,7 @@ définissent dans les variables d'environnement de l'hébergeur.
 | `GA4_MEASUREMENT_ID` | Identifiant Google Analytics 4 (`G-XXXXXXXXXX`). Vide : aucune mesure d'audience, aucun cookie. | vide |
 | `CARIBSCOPE_KPI_PIN` | Code d'accès du tableau de bord interne. Sans lui, la page est fermée partout sauf en développement déclaré. | vide |
 | `CARIBSCOPE_ENV` | `development` (ou `dev`, `local`) ouvre le tableau de bord interne sans PIN en local. Toute autre valeur, ou son absence, l'exige. | vide |
-| `CARIBSCOPE_BASE_URL` | URL publique, utilisée pour les liens canoniques et de partage. | `https://caribscope.fwicss.fr` |
+| `CARIBSCOPE_BASE_URL` | URL publique, utilisée pour les liens canoniques et de partage. | `https://caribscope.tafrap.fr` |
 
 La mesure d'audience n'est chargée qu'après consentement explicite du visiteur
 (Consent Mode v2), conformément aux exigences de la CNIL.

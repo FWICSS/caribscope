@@ -11,7 +11,7 @@ import streamlit as st
 
 CREDIT_URL = (
     "https://tafrap.fr/"
-    "?utm_source=caribscope.fwicss.fr&utm_medium=credit&utm_campaign=realisations"
+    "?utm_source=caribscope.tafrap.fr&utm_medium=credit&utm_campaign=realisations"
 )
 CREDIT_LABEL = "Réalisé par TAFRAP Studio"
 

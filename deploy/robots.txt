@@ -1,4 +1,4 @@
-# CaribScope — https://caribscope.fwicss.fr
+# CaribScope — https://caribscope.tafrap.fr
 # Servi par l'application elle-même (src/web/securite.py, branché dans serveur.py) :
 # sans cette route, Streamlit renverrait sa coquille HTML sur /robots.txt.
 
@@ -22,4 +22,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://caribscope.fwicss.fr/sitemap.xml
+Sitemap: https://caribscope.tafrap.fr/sitemap.xml

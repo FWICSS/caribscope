@@ -31,9 +31,9 @@ def test_meta_in_head_with_absolute_image(shell):
     out = p.patch(shell)
     head = out.split("</head>")[0]
     assert '<meta property="og:title"' in head
-    assert '<meta property="og:image" content="https://caribscope.fwicss.fr/app/static/og-default.jpg"' in head
+    assert '<meta property="og:image" content="https://caribscope.tafrap.fr/app/static/og-default.jpg"' in head
     assert '<meta name="twitter:card" content="summary_large_image"' in head
-    assert '<link rel="canonical" href="https://caribscope.fwicss.fr/"' in head
+    assert '<link rel="canonical" href="https://caribscope.tafrap.fr/"' in head
 
 
 def test_idempotent(shell):

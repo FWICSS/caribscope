@@ -20,7 +20,7 @@ import streamlit as st
 
 from src.components.embed import embed_html
 
-BASE_URL_DEFAULT = "https://caribscope.fwicss.fr"
+BASE_URL_DEFAULT = "https://caribscope.tafrap.fr"
 DEFAULT_IMAGE = "/app/static/og-default.jpg"
 
 
