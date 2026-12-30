@@ -19,7 +19,7 @@ Sources reprises : `TODO.md` racine (sections "au prochain lancement" du 2026-09
 
 ### TASK-011 · Créer les templates de visuels "post du jour"
 - Priorité : P2 · Statut : `À faire` · Jalon : JAL-004
-- Description : Plotly, filigrane et marque `caribscope.fwicss.fr`, réutilisables.
+- Description : Plotly, filigrane et marque `caribscope.tafrap.fr`, réutilisables.
 - Critères d'acceptation :
   - [ ] Un visuel généré en une commande pour un ouragan donné
 - Dépendances : aucune · Origine : TODO.md ligne 156
@@ -189,10 +189,10 @@ Sources reprises : `TODO.md` racine (sections "au prochain lancement" du 2026-09
 
 ### TASK-008 · Passer la redirection http en 301 et ajouter www
 - Priorité : P2 · Statut : `À faire` · Jalon : JAL-002
-- Description : `http://` redirige en 302, `www.caribscope.fwicss.fr` ne résout pas.
+- Description : `http://` redirige en 302, `www.caribscope.fwicss.fr` ne résout pas. Note 2026-12-29 (DEC-005) : domaine passé sur `caribscope.tafrap.fr`, l'application redirige l'ancien (et `www.`) en 301 ; reste le 301 de `http://` (Coolify/Traefik) et un `www.caribscope.tafrap.fr` si voulu.
 - Critères d'acceptation :
   - [ ] `curl -sI http://...` renvoie 301
-- Dépendances : DEC-005 · Origine : TODO.md ligne 81 ; audit section 1.5
+- Dépendances : DEC-005 (tranchée) · Origine : TODO.md ligne 81 ; audit section 1.5
 
 ### TASK-009 · Inscrire le site dans Google Search Console et Bing Webmaster Tools
 - Priorité : P1 · Statut : `À faire` · Jalon : JAL-002
