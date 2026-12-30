@@ -69,7 +69,7 @@ def test_robots_txt_est_le_fichier_de_deploy_en_texte():
     assert status == 200
     assert headers["content-type"].startswith("text/plain")
     assert body == (ROOT / "deploy" / "robots.txt").read_bytes()
-    assert b"Sitemap: https://caribscope.fwicss.fr/sitemap.xml" in body
+    assert b"Sitemap: https://caribscope.tafrap.fr/sitemap.xml" in body
     assert "strict-transport-security" in headers
 
 
@@ -108,3 +108,66 @@ def test_le_point_d_entree_est_detecte_par_streamlit_run():
     result = discover_asgi_app(ROOT / "serveur.py")
     assert result.is_asgi_app and result.app_name == "app"
     assert "streamlit run serveur.py" in (ROOT / "start.sh").read_text(encoding="utf-8")
+
+
+def _get_host(app, path, host, query=b""):
+    sent = []
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message):
+        sent.append(message)
+
+    scope = {
+        "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "GET",
+        "scheme": "http", "path": path, "raw_path": path.encode(), "query_string": query,
+        "headers": [(b"host", host.encode())], "client": ("127.0.0.1", 1),
+        "server": ("127.0.0.1", 8501), "root_path": "",
+    }
+    asyncio.run(app(scope, receive, send))
+    start = next(m for m in sent if m["type"] == "http.response.start")
+    headers = {k.decode().lower(): v.decode() for k, v in start["headers"]}
+    return start["status"], headers
+
+
+def _app_redirige():
+    from src.web.securite import AncienDomaineMiddleware
+
+    async def page(request):
+        return PlainTextResponse("ok")
+
+    return Starlette(
+        routes=[Route("/{path:path}", page)],
+        middleware=[Middleware(AncienDomaineMiddleware), Middleware(SecurityHeadersMiddleware)],
+    )
+
+
+def test_ancien_domaine_redirige_en_301_avec_chemin_et_requete():
+    status, headers = _get_host(_app_redirige(), "/Ouragan_du_Jour", "caribscope.fwicss.fr", b"annee=2017")
+    assert status == 301
+    assert headers["location"] == "https://caribscope.tafrap.fr/Ouragan_du_Jour?annee=2017"
+
+
+def test_ancien_domaine_en_www_et_avec_port_redirige_aussi():
+    status, headers = _get_host(_app_redirige(), "/", "www.caribscope.fwicss.fr:443")
+    assert status == 301
+    assert headers["location"] == "https://caribscope.tafrap.fr/"
+
+
+def test_nouveau_domaine_et_acces_local_ne_sont_pas_rediriges():
+    for host in ("caribscope.tafrap.fr", "localhost:8501", "127.0.0.1"):
+        status, _ = _get_host(_app_redirige(), "/", host)
+        assert status == 200, host
+
+
+def test_websocket_de_l_ancien_domaine_traverse_sans_redirection():
+    from src.web.securite import AncienDomaineMiddleware
+
+    seen = []
+
+    async def inner(scope, receive, send):
+        seen.append(scope["type"])
+
+    asyncio.run(AncienDomaineMiddleware(inner)({"type": "websocket", "headers": [(b"host", b"caribscope.fwicss.fr")]}, None, None))
+    assert seen == ["websocket"]

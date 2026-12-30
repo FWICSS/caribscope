@@ -10,7 +10,7 @@ import streamlit as st
 
 from src.components.embed import embed_html
 
-BASE_URL_DEFAULT = "https://caribscope.fwicss.fr"
+BASE_URL_DEFAULT = "https://caribscope.tafrap.fr"
 
 
 def _base_url() -> str:

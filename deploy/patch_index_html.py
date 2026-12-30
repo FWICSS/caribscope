@@ -20,7 +20,7 @@ import re
 import sys
 from pathlib import Path
 
-BASE_URL = "https://caribscope.fwicss.fr"
+BASE_URL = "https://caribscope.tafrap.fr"
 TITLE = "CaribScope — Observatoire des risques naturels caribéens"
 DESCRIPTION = (
     "170 ans de données sur les ouragans, séismes et tendances climatiques "
