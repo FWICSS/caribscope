@@ -100,7 +100,7 @@ def email_capture_form(
         st.caption(
             "En vous abonnant, vous consentez à recevoir la newsletter « Ouragan du jour ». "
             "Votre adresse est conservée par CaribScope pour ce seul usage, jamais cédée, "
-            "et supprimée sur simple demande à contact@dimsinfoservices.dev. "
+            "et supprimée sur simple demande à contact@tafrap.fr. "
             "Détails dans les [mentions légales et la politique de confidentialité]"
             "(/Mentions_Legales)."
         )
