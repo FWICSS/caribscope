@@ -3,6 +3,11 @@
 > Rôle : chronologie des interventions, la plus récente en tête. Mis à jour : 2026-12-29. Prochain identifiant libre : sans objet.
 > Voir aussi : roadmap.md · todo.md · done.md · work-log.md · pending-decision.md · decisions.md · bugs.md · quality-checklist.md
 
+## 2026-12-29 · Mentions légales : éditeur TAFRAP Studio, hébergeur renseigné
+- Agent : Claude Code · Branche : `feat/editeur-tafrap` · Décision de Dim du 2026-12-29 (« tafrap »).
+- Travaux : éditeur passé de Dim's Info Services (fermée le 31 août 2026) à TAFRAP Studio (SASU, SIRET, RCS, TVA intracommunautaire, contact@tafrap.fr, faits de `tafrap-policy`) ; hébergeur Hostinger International Ltd renseigné (repris des mentions de tafrap.fr, même serveur), l'avertissement « non renseignée » disparaît ; adresse de suppression du formulaire newsletter passée à contact@tafrap.fr.
+- Tests : pytest 115/115 ; rendu AppTest de la page sans exception, mentions présentes.
+
 ## 2026-12-29 · Domaine `caribscope.tafrap.fr`, ancien domaine en 301 (v0.1.1)
 - Agent : Claude Code · Branche : `feat/domaine-tafrap` (worktree `../Caribscope-worktrees/domaine-tafrap`) · DEC-005 tranchée.
 - Travaux : `AncienDomaineMiddleware` (`src/web/securite.py`, branché dans `serveur.py`) redirige en 301 `caribscope.fwicss.fr` et `www.` vers `https://caribscope.tafrap.fr`, chemin et paramètres compris ; WebSockets, accès local et nouveau domaine inchangés. Valeurs par défaut de `CARIBSCOPE_BASE_URL` (`head.py`, `share.py`, `patch_index_html.py`), lien du crédit (`utm_source=caribscope.tafrap.fr`), `robots.txt`, `sitemap.xml`, README et `deploy/COOLIFY.md` passés au nouveau domaine.

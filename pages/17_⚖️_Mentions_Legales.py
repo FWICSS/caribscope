@@ -29,25 +29,27 @@ inject_head(
     path="Mentions_Legales",
 )
 
+# Éditeur depuis le 2026-12-29 (DEC-005, décision de Dim) : TAFRAP Studio, qui
+# reprend l'activité de Dim's Info Services, fermée le 31 août 2026.
 EDITEUR = {
-    "denomination": "Dim's Info Services",
-    "statut": "Micro-entreprise (entrepreneur individuel)",
-    "siret": "92070724700010",
-    "adresse": "Sainte-Rose, 97115 Guadeloupe",
+    "denomination": "TAFRAP Studio",
+    "statut": "SASU au capital de 100 euros",
+    "siret": "131 880 668 00010 (RCS Pointe-à-Pitre 131 880 668)",
+    "adresse": "Le Boyer, Rue du Laurier, 97115 Sainte-Rose, Guadeloupe",
     "responsable": "Dimitri Aigle",
-    "email": "contact@dimsinfoservices.dev",
-    "tva": "TVA non applicable, article 293 B du CGI",
+    "email": "contact@tafrap.fr",
+    "tva": "TVA intracommunautaire FR65131880668",
 }
 
-# À compléter : nom, raison sociale, adresse et téléphone du fournisseur du VPS.
+# Même serveur que tafrap.fr et l'admin TAFRAP (VPS Hostinger, Coolify).
 HEBERGEUR = {
-    "denomination": "À compléter",
-    "adresse": "À compléter",
-    "telephone": "À compléter",
+    "denomination": "Hostinger International Ltd",
+    "adresse": "61 Lordou Vironos Street, 6023 Larnaca, Chypre",
+    "telephone": "+357 22 232 364",
 }
 
 st.title("⚖️ Mentions légales et politique de confidentialité")
-st.caption("Dernière mise à jour : 2 septembre 2026")
+st.caption("Dernière mise à jour : 29 décembre 2026")
 
 st.divider()
 
